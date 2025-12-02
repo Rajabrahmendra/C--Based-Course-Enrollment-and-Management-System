@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>University Admission System</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>University Admission System</h1>
+            <p>Apply for a course and view all applications.</p>
+        </header>
+
+        <section class="form-section">
+            <h2>Application Form</h2>
+            <form id="applicationForm">
+                <div class="form-row">
+                    <label for="name">Full Name</label>
+                    <input id="name" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="gre">GRE Score</label>
+                    <input id="gre" type="number" min="0" max="340" step="1" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="toefl">TOEFL Score</label>
+                    <input id="toefl" type="number" min="0" max="120" step="1" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="marks12">12th Percentage</label>
+                    <input id="marks12" type="number" min="0" max="100" step="0.1" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="course">Select Course</label>
+                    <select id="course" required>
+                        <option value="">-- Choose a course --</option>
+                        <option>B.Tech Computer Science</option>
+                        <option>B.Tech Information Technology</option>
+                        <option>B.Sc Data Science</option>
+                        <option>M.Sc Computer Science</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Submit Application</button>
+            </form>
+
+            <div id="status" class="status"></div>
+        </section>
+
+        <section class="table-section">
+            <h2>Applications Database</h2>
+            <table id="applicationsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>GRE</th>
+                        <th>TOEFL</th>
+                        <th>12th %</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- rows will be added by JS -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="./scripts.js"></script>
+</body>
+</html>
