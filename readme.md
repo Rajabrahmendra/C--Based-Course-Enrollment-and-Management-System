@@ -1,54 +1,91 @@
-University Admission System (C++ + Web Interface)
-📘 Project Overview
+Got it. Here’s the **updated professional README.md** reflecting your final version — with the new GRE/TOEFL/12th logic, real-time validation, and the university-style front-end interface.
 
-The University Admission System is a simple, object-oriented C++ application designed to simulate a university’s course admission process.
-It allows students to apply for available courses by entering their details such as Name, Email, GRE, TOEFL, and 12th Percentage.
-Applications are stored in memory and can be listed or filtered by course.
+---
 
-To complement the backend logic, a lightweight HTML/CSS/JavaScript interface is included to demonstrate how this system could look as a web application.
+## 🎓 University Admission System (C++ + Web Interface)
 
-🚀 Features
-🖥️ C++ Console Application
+### 📘 Overview
 
-Uses Object-Oriented Programming (OOP) concepts:
+This project implements a **University Admission System** using **Object-Oriented Programming in C++** with a **web-based interface (HTML, CSS, JS)** for visualization.
+It simulates a simplified admission process that manages student applications with attributes such as **GRE, TOEFL, and 12th percentage** scores, ensuring validation and organized storage.
 
-Encapsulation – Applicant and University classes manage their own data.
+---
 
-Composition – University contains multiple Applicants.
+### 🧩 Core Features
 
-Abstraction – Users interact through a clean console menu.
+#### 🖥️ Backend (C++)
 
-Allows:
+* Built fully using **OOP concepts**:
 
-Displaying all available courses
+  * **Classes:** `Applicant`, `University`
+  * **Encapsulation:** All data members are private, accessed via getters/setters
+  * **Constructors & Destructors:** For object initialization and cleanup
+  * **Composition:** `University` holds multiple `Applicant` objects
+  * **Vector Containers:** Used for dynamic applicant lists
+  * **Functions:**
 
-Applying for a selected course
+    * `addApplicant()` — Adds applicant record
+    * `listAllApplicants()` — Lists every applicant
+    * `listApplicantsByCourse()` — Filters applicants by course
+    * Input validation (GRE ≤ 340, TOEFL ≤ 120, 12th ≤ 100, no negatives)
 
-Viewing all applicants
+#### 🌐 Frontend (HTML, CSS, JS)
 
-Filtering applicants by course
+* **Responsive form** with modern layout and educational-themed background.
+* **Real-time validation** in JavaScript:
 
-🌐 Web Interface (HTML/CSS/JS)
+  * GRE: must be between 0–340
+  * TOEFL: must be between 0–120
+  * 12th %: must be between 0–100
+* **Dynamic table display** of all submitted applicants.
+* **Action buttons:**
 
-Simulates the same functionality visually:
+  * List All Applicants
+  * Process Next (queue simulation)
+  * Clear All Data
+* **Institution-style header bar** for professional appearance.
 
-Input form for applicant details
+---
 
-Displays success messages
+### 🏗️ Architecture Diagram
 
-Shows submitted applications in a table (in-memory “database”)
+```
++--------------------------+
+|        User (UI)         |
+|  HTML Form + JS Logic    |
+|  -----------------------  |
+|  -> Validates Inputs     |
+|  -> Submits Application  |
++------------+-------------+
+             |
+             v
++--------------------------+
+|  C++ Backend Classes     |
+|  ----------------------- |
+|  University              |
+|   - manages applicants   |
+|   - stores courses       |
+|   - queue processing     |
+|                          |
+|  Applicant               |
+|   - name, email          |
+|   - GRE, TOEFL, 12th %   |
+|   - encapsulated access  |
++------------+-------------+
+             |
+             v
++--------------------------+
+|   Output / Database Sim  |
+|   Console Logs / UI Table|
++--------------------------+
+```
 
-Clean and responsive UI design using CSS Grid and vanilla JavaScript
+---
 
-🧩 Technologies Used
-Layer	Technology
-Backend	C++17
-Frontend	HTML5, CSS3, JavaScript
-Compiler	MinGW (g++)
-IDE	Visual Studio Code
-Paradigm	Object-Oriented Programming
-🏗️ Project Structure
-course application system/
+### ⚙️ Project Structure
+
+```
+University-Admission-System/
 │
 ├── Applicant/
 │   ├── Applicant.h
@@ -58,94 +95,61 @@ course application system/
 │   ├── University.h
 │   └── University.cpp
 │
-├── interface/
-│   ├── index.html
-│   ├── styles.css
-│   └── script.js
-│
-└── main.cpp
+├── main.cpp
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
+```
 
-⚙️ How to Compile and Run (C++)
+---
 
-Open terminal in the project root folder.
+### 🧠 Concepts Demonstrated
 
-Run the following command:
+| Concept                                | Implementation                                      |
+| -------------------------------------- | --------------------------------------------------- |
+| **Encapsulation**                      | Private class members + public getters/setters      |
+| **Constructor/Destructor**             | For initializing and cleaning objects               |
+| **Composition**                        | `University` contains a list of `Applicant` objects |
+| **Polymorphism (Conceptual)**          | Extendable design for multiple degree types         |
+| **File Handling (optional extension)** | Can be added to save/load data                      |
+| **Front-end Integration**              | Dynamic UI interacting with simulated backend       |
 
+---
+
+### 🚀 How to Run
+
+#### ▶️ Backend (C++)
+
+```bash
 g++ -std=c++17 main.cpp Applicant/Applicant.cpp University/University.cpp -o uni_admission
-
-
-Run the executable:
-
 ./uni_admission
+```
+
+#### 🌍 Frontend (Browser)
+
+1. Open `index.html` in your browser.
+2. Enter applicant details and submit.
+3. Use “List All” and “Process Next” to interact with the simulated queue.
+4. Invalid entries trigger instant red validation messages.
+
+---
+
+### 💡 Future Enhancements
+
+* Connect the HTML frontend with the C++ backend via a REST API (CrowCpp or FastCGI).
+* Store applicant data persistently in a database (MySQL / SQLite).
+* Add admin authentication and dashboard analytics (accepted vs rejected).
+* Include downloadable reports (CSV or PDF).
+
+---
+
+### 🧑‍💻 Developed By
+
+**Raja Brahmendra Veerepalli**
+Master’s in Computer Science, Texas State University
+Focus: Data Engineering | Cloud & DevOps | AI/ML Integration
+
+---
 
 
-Use the menu:
-
-===== University Admission System =====
-1. Show available courses
-2. Apply for a course
-3. List all applications
-4. List applications for a specific course
-0. Exit
-======================================
-
-🧠 Example Console Output
-Enter applicant name: Raja
-Enter applicant email: raja@example.com
-Enter GRE score: 315
-Enter TOEFL score: 102
-Enter 12th percentage: 89
-Select a course by number:
-  1. B.Tech Computer Science
-  2. B.Tech Information Technology
-  3. B.Sc Data Science
-  4. M.Sc Computer Science
-Course number: 3
-
-Application submitted successfully!
-Summary:
-ID: 1 | Name: Raja | Email: raja@example.com | GRE: 315 | TOEFL: 102 | 12th Marks: 89 | Course: B.Sc Data Science
-
-🌐 How to Open the Web Interface
-
-Go to the interface folder.
-
-Double-click index.html to open it in a browser.
-
-Fill in the form fields → click Submit Application.
-
-See the success message and the data appear in the “Applications Database” table.
-
-🧱 Core Concepts Demonstrated
-
-Concept	Description
-Class and Object	Applicant and University as core entities
-Encapsulation	Private data members with public getters
-Composition	University contains a list of Applicant objects
-Abstraction	User interacts via clean functions and menu
-Polymorphism (Optional)	Can be extended for multiple types of applicants
-Modularity	Code split into multiple header and source files
-
-📈 Future Improvements
-
-Add file-based storage (CSV or JSON) to persist data between runs
-
-Integrate a real backend API using frameworks like Crow or REST SDK
-
-Connect the web interface to the C++ backend via HTTP endpoints
-
-Add authentication for admin and student users
-
-Add sorting, filtering, and search functionalities in the web UI
-
-👨‍💻 Author
-
-Raja Brahmendra Veerepalli
-M.Sc in Computer Science (Data Science Concentration)
-Texas State University, San Marcos
-Passionate about Cloud, Data, and AI-driven solutions.
-
-🏁 License
-
-This project is developed for educational purposes.
-You’re free to modify and use it for personal or academic use.
