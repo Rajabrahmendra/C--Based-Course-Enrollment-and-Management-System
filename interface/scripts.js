@@ -1,63 +1,104 @@
-let applications = [];
+let applicants = [];
+let queue = [];
 let nextId = 1;
 
-const form = document.getElementById("applicationForm");
-const statusDiv = document.getElementById("status");
-const tableBody = document
-  .getElementById("applicationsTable")
-  .querySelector("tbody");
+// Inputs
+const greInput = document.getElementById("gre");
+const toeflInput = document.getElementById("toefl");
+const marks12Input = document.getElementById("marks12");
 
-function setStatus(message, type) {
-  statusDiv.textContent = message;
-  statusDiv.className = "status " + (type || "");
+// Error spans
+const greError = document.getElementById("greError");
+const toeflError = document.getElementById("toeflError");
+const marks12Error = document.getElementById("marks12Error");
+
+// ---------- Validation functions ----------
+
+function validateGre() {
+  const value = greInput.value.trim();
+  const num = parseFloat(value);
+
+  if (value === "") {
+    greError.textContent = "GRE score is required.";
+    return false;
+  }
+  if (isNaN(num)) {
+    greError.textContent = "GRE must be a number.";
+    return false;
+  }
+  if (num < 0 || num > 340) {
+    greError.textContent = "GRE must be between 0 and 340 (no negative marks).";
+    return false;
+  }
+  greError.textContent = "";
+  return true;
 }
 
-function addRowToTable(applicant) {
-  const tr = document.createElement("tr");
+function validateToefl() {
+  const value = toeflInput.value.trim();
+  const num = parseFloat(value);
 
-  const idTd = document.createElement("td");
-  idTd.textContent = applicant.id;
-  tr.appendChild(idTd);
-
-  const nameTd = document.createElement("td");
-  nameTd.textContent = applicant.name;
-  tr.appendChild(nameTd);
-
-  const emailTd = document.createElement("td");
-  emailTd.textContent = applicant.email;
-  tr.appendChild(emailTd);
-
-  const greTd = document.createElement("td");
-  greTd.textContent = applicant.gre;
-  tr.appendChild(greTd);
-
-  const toeflTd = document.createElement("td");
-  toeflTd.textContent = applicant.toefl;
-  tr.appendChild(toeflTd);
-
-  const marks12Td = document.createElement("td");
-  marks12Td.textContent = applicant.marks12;
-  tr.appendChild(marks12Td);
-
-  const courseTd = document.createElement("td");
-  courseTd.textContent = applicant.course;
-  tr.appendChild(courseTd);
-
-  tableBody.appendChild(tr);
+  if (value === "") {
+    toeflError.textContent = "TOEFL score is required.";
+    return false;
+  }
+  if (isNaN(num)) {
+    toeflError.textContent = "TOEFL must be a number.";
+    return false;
+  }
+  if (num < 0 || num > 120) {
+    toeflError.textContent =
+      "TOEFL must be between 0 and 120 (no negative marks).";
+    return false;
+  }
+  toeflError.textContent = "";
+  return true;
 }
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
+function validateMarks12() {
+  const value = marks12Input.value.trim();
+  const num = parseFloat(value);
+
+  if (value === "") {
+    marks12Error.textContent = "12th percentage is required.";
+    return false;
+  }
+  if (isNaN(num)) {
+    marks12Error.textContent = "12th percentage must be a number.";
+    return false;
+  }
+  if (num < 0 || num > 100) {
+    marks12Error.textContent = "12th percentage must be between 0 and 100.";
+    return false;
+  }
+  marks12Error.textContent = "";
+  return true;
+}
+
+// Attach real-time validation
+greInput.addEventListener("input", validateGre);
+toeflInput.addEventListener("input", validateToefl);
+marks12Input.addEventListener("input", validateMarks12);
+
+// ---------- Form submit ----------
+
+document.getElementById("applicationForm").addEventListener("submit", (e) => {
+  e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
-  const gre = parseFloat(document.getElementById("gre").value.trim());
-  const toefl = parseFloat(document.getElementById("toefl").value.trim());
-  const marks12 = parseFloat(document.getElementById("marks12").value.trim());
+  const gre = parseFloat(greInput.value);
+  const toefl = parseFloat(toeflInput.value);
+  const marks12 = parseFloat(marks12Input.value);
   const course = document.getElementById("course").value;
 
-  if (!name || !email || isNaN(gre) || isNaN(toefl) || isNaN(marks12) || !course) {
-    setStatus("Please fill all fields correctly.", "error");
+  // Run validation again on submit
+  const okGre = validateGre();
+  const okToefl = validateToefl();
+  const okMarks = validateMarks12();
+
+  if (!okGre || !okToefl || !okMarks) {
+    showMessage("Please fix the highlighted errors before submitting.", "error");
     return;
   }
 
@@ -71,14 +112,75 @@ form.addEventListener("submit", function (event) {
     course,
   };
 
-  applications.push(applicant);
-  addRowToTable(applicant);
+  applicants.push(applicant);
+  queue.push(applicant.id);
 
-  setStatus(
-    `Application submitted for ${applicant.name} to "${applicant.course}".`,
-    "success"
-  );
+  showMessage(`✅ Application submitted for ${name} to ${course}.`, "success");
+  document.getElementById("applicationForm").reset();
 
-  form.reset();
-  document.getElementById("course").value = "";
+  // Clear inline errors after a successful submit
+  greError.textContent = "";
+  toeflError.textContent = "";
+  marks12Error.textContent = "";
 });
+
+// ---------- Buttons ----------
+
+document.getElementById("listAll").addEventListener("click", () => {
+  const tbody = document.querySelector("#applicantsTable tbody");
+  tbody.innerHTML = "";
+
+  applicants.forEach((a) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${a.id}</td>
+      <td>${a.name}</td>
+      <td>${a.email}</td>
+      <td>${a.gre}</td>
+      <td>${a.toefl}</td>
+      <td>${a.marks12}</td>
+      <td>${a.course}</td>
+    `;
+    tbody.appendChild(row);
+  });
+
+  if (applicants.length === 0)
+    showMessage("⚠️ No applicants found.", "error");
+  else showMessage("");
+});
+
+document.getElementById("processQueue").addEventListener("click", () => {
+  if (queue.length === 0) {
+    showMessage("No pending applications.", "error");
+    return;
+  }
+
+  const nextIdVal = queue.shift();
+  const applicant = applicants.find((a) => a.id === nextIdVal);
+
+  if (applicant) {
+    showMessage(
+      `🟩 Processed application of ${applicant.name} (ID: ${applicant.id})`,
+      "success"
+    );
+  } else {
+    showMessage(`⚠️ Applicant with ID ${nextIdVal} not found.`, "error");
+  }
+});
+
+document.getElementById("clearData").addEventListener("click", () => {
+  applicants = [];
+  queue = [];
+  nextId = 1;
+  document.querySelector("#applicantsTable tbody").innerHTML = "";
+  showMessage("🗑️ All data cleared.", "success");
+});
+
+// ---------- Message helper ----------
+
+function showMessage(msg, type) {
+  const messageDiv = document.getElementById("message");
+  messageDiv.textContent = msg;
+  messageDiv.style.color = type === "error" ? "red" : "green";
+}
+

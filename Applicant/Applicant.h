@@ -1,4 +1,6 @@
-#pragma once
+#ifndef APPLICANT_H
+#define APPLICANT_H
+
 #include <string>
 
 class Applicant {
@@ -20,13 +22,24 @@ public:
               double marks12,
               const std::string& course);
 
+    // Getters
     int getId() const;
     const std::string& getName() const;
     const std::string& getEmail() const;
-    double getGre() const;
-    double getToefl() const;
+    double getGRE() const;
+    double getTOEFL() const;
     double getMarks12() const;
     const std::string& getCourse() const;
 
+    // Setters
+    void setEmail(const std::string& newEmail);
+    void setGRE(double newGre);
+    void setTOEFL(double newToefl);
+    void setMarks12(double newMarks12);
+    void setCourse(const std::string& newCourse);
+
+    // Print details
     void print() const;
 };
+
+#endif

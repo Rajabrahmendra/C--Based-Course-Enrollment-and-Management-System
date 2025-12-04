@@ -1,83 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>University Admission System</title>
-    <link rel="stylesheet" href="./styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Admission System</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <h1>University Admission System</h1>
-            <p>Apply for a course and view all applications.</p>
-        </header>
+  <div class="container">
+    <h1>University Admission System (C++ Simulation)</h1>
 
-        <section class="form-section">
-            <h2>Application Form</h2>
-            <form id="applicationForm">
-                <div class="form-row">
-                    <label for="name">Full Name</label>
-                    <input id="name" type="text" required>
-                </div>
+    <form id="applicationForm">
+      <h2>Apply for a Course</h2>
 
-                <div class="form-row">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" required>
-                </div>
+      <!-- Basic details -->
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
 
-                <div class="form-row">
-                    <label for="gre">GRE Score</label>
-                    <input id="gre" type="number" min="0" max="340" step="1" required>
-                </div>
+      <!-- GRE, TOEFL, 12th Percentage with validation -->
+      <input
+        type="number"
+        id="gre"
+        placeholder="GRE Score (0–340)"
+        min="0"
+        max="340"
+        required
+      />
+      <span id="greError" class="error-text"></span>
 
-                <div class="form-row">
-                    <label for="toefl">TOEFL Score</label>
-                    <input id="toefl" type="number" min="0" max="120" step="1" required>
-                </div>
+      <input
+        type="number"
+        id="toefl"
+        placeholder="TOEFL Score (0–120)"
+        min="0"
+        max="120"
+        required
+      />
+      <span id="toeflError" class="error-text"></span>
 
-                <div class="form-row">
-                    <label for="marks12">12th Percentage</label>
-                    <input id="marks12" type="number" min="0" max="100" step="0.1" required>
-                </div>
+      <input
+        type="number"
+        id="marks12"
+        placeholder="12th Percentage (0–100)"
+        min="0"
+        max="100"
+        required
+      />
+      <span id="marks12Error" class="error-text"></span>
 
-                <div class="form-row">
-                    <label for="course">Select Course</label>
-                    <select id="course" required>
-                        <option value="">-- Choose a course --</option>
-                        <option>B.Tech Computer Science</option>
-                        <option>B.Tech Information Technology</option>
-                        <option>B.Sc Data Science</option>
-                        <option>M.Sc Computer Science</option>
-                    </select>
-                </div>
+      <!-- Course Selection -->
+      <select id="course" required>
+        <option value="">Select Course</option>
+        <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+        <option value="B.Tech Information Technology">B.Tech Information Technology</option>
+        <option value="B.Sc Data Science">B.Sc Data Science</option>
+        <option value="M.Sc Computer Science">M.Sc Computer Science</option>
+      </select>
 
-                <button type="submit" class="btn-primary">Submit Application</button>
-            </form>
+      <button type="submit">Submit Application</button>
+    </form>
 
-            <div id="status" class="status"></div>
-        </section>
-
-        <section class="table-section">
-            <h2>Applications Database</h2>
-            <table id="applicationsTable">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>GRE</th>
-                        <th>TOEFL</th>
-                        <th>12th %</th>
-                        <th>Course</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- rows will be added by JS -->
-                </tbody>
-            </table>
-        </section>
+    <!-- Action Buttons -->
+    <div id="actions">
+      <button id="listAll">List All Applicants</button>
+      <button id="processQueue">Process Next (Queue)</button>
+      <button id="clearData">Clear All</button>
     </div>
 
-    <script src="./scripts.js"></script>
+    <!-- Message Display -->
+    <div id="message"></div>
+
+    <!-- Applicant Table -->
+    <table id="applicantsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>GRE</th>
+          <th>TOEFL</th>
+          <th>12th %</th>
+          <th>Course</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="./scripts.js"></script>
 </body>
 </html>
