@@ -1,6 +1,4 @@
-Got it. Here’s the **updated professional README.md** reflecting your final version — with the new GRE/TOEFL/12th logic, real-time validation, and the university-style front-end interface.
 
----
 
 ## 🎓 University Admission System (C++ + Web Interface)
 
